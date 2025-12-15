@@ -1,0 +1,25 @@
+﻿<div class="card m-3 shadow-sm" style="width: 18rem;">
+    <div class="card-body">
+        <h5 class="card-title">@Name</h5>
+
+        <p class="card-text">
+            <strong>Ingredients:</strong><br />
+            @Ingredients
+        </p>
+
+        <p class="card-text text-success fw-bold">
+            Price: $@Price
+        </p>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public string Name { get; set; }
+
+    [Parameter]
+    public string Ingredients { get; set; }
+
+    [Parameter]
+    public decimal Price { get; set; }
+}

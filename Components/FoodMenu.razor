@@ -1,0 +1,51 @@
+﻿@page "/foodmenu"
+@using Workshop8.Models
+
+<h3 class="mb-4">Food Menu</h3>
+
+<!-- Sort Buttons -->
+<div class="mb-3">
+    <button class="btn btn-primary me-2" @onclick="SortByPrice">
+        Sort by Price
+    </button>
+
+    <button class="btn btn-secondary" @onclick="SortByName">
+        Sort by Name
+    </button>
+</div>
+
+<!-- Food Cards -->
+<div class="d-flex flex-wrap">
+    @foreach (var item in foodItems)
+    {
+        <ItemCard Name="@item.Name"
+                  Ingredients="@item.Ingredients"
+                  Price="@item.Price" />
+    }
+</div>
+
+@code {
+    List<FoodItem> foodItems = new()
+    {
+        new FoodItem { Name = "Pizza", Ingredients = "Cheese, Tomato", Price = 12.99m },
+        new FoodItem { Name = "Burger", Ingredients = "Bun, Beef", Price = 8.50m },
+        new FoodItem { Name = "Pasta", Ingredients = "Cream, Garlic", Price = 10.75m },
+        new FoodItem { Name = "Sandwich", Ingredients = "Bread, Veggies", Price = 6.25m }
+    };
+
+    // 🔹 Sort by Price
+    void SortByPrice()
+    {
+        foodItems = foodItems
+            .OrderBy(item => item.Price)
+            .ToList();
+    }
+
+    // 🔹 Sort by Name
+    void SortByName()
+    {
+        foodItems = foodItems
+            .OrderBy(item => item.Name)
+            .ToList();
+    }
+}

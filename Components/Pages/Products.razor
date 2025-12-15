@@ -1,0 +1,53 @@
+﻿@page "/products"
+@layout ProductLayout
+@using Workshop8.Models
+
+<h3 class="mb-4">Products</h3>
+
+<div class="d-flex flex-wrap">
+    @foreach (var item in products)
+    {
+        <ProductCard Product="item" />
+    }
+</div>
+
+@code {
+    List<Product> products = new()
+    {
+        new Product
+        {
+            Name = "Laptop",
+            Price = 1200,
+            Likes = 150,
+            ImageUrl = "https://via.placeholder.com/300x200"
+        },
+        new Product
+        {
+            Name = "Smartphone",
+            Price = 800,
+            Likes = 220,
+            ImageUrl = "https://via.placeholder.com/300x200"
+        },
+        new Product
+        {
+            Name = "Headphones",
+            Price = 150,
+            Likes = 95,
+            ImageUrl = "https://via.placeholder.com/300x200"
+        },
+        new Product
+        {
+            Name = "Smart Watch",
+            Price = 250,
+            Likes = 180,
+            ImageUrl = "https://via.placeholder.com/300x200"
+        },
+        new Product
+        {
+            Name = "Tablet",
+            Price = 600,
+            Likes = 130,
+            ImageUrl = "https://via.placeholder.com/300x200"
+        }
+    };
+}
